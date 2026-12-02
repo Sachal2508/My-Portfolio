@@ -9,36 +9,32 @@ interface MagneticProps {
   className?: string;
 }
 
-export default function MagneticElement({
-  children,
-  strength = 0.35,
-  className = "",
-}: MagneticProps) {
+export default function MagneticElement({ children, strength = 0.3, className = "" }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse") return;
     const el = ref.current;
     if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const dx = (e.clientX - cx) * strength;
-    const dy = (e.clientY - cy) * strength;
-    gsap.to(el, { x: dx, y: dy, duration: 0.35, ease: "power2.out" });
+    const r = el.getBoundingClientRect();
+    gsap.to(el, {
+      x: (e.clientX - (r.left + r.width / 2)) * strength,
+      y: (e.clientY - (r.top + r.height / 2)) * strength,
+      duration: 0.4,
+      ease: "power3.out",
+    });
   };
 
-  const handleMouseLeave = () => {
-    const el = ref.current;
-    if (!el) return;
-    gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: "elastic.out(1, 0.4)" });
+  const handleLeave = () => {
+    if (ref.current) gsap.to(ref.current, { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1, 0.35)" });
   };
 
   return (
     <div
       ref={ref}
       data-magnetic
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
       className={`inline-block ${className}`}
     >
       {children}

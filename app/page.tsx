@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
+import Preloader from "@/components/Preloader";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -12,31 +14,25 @@ import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 
 export default function Home() {
+  const [ready, setReady] = useState(false);
+
   return (
-    <>
-      {/* Navigation */}
-      <Navbar />
+    <SmoothScroll paused={!ready}>
+      <Preloader onDone={() => setReady(true)} />
+      <div className="noise" aria-hidden />
+      <CustomCursor />
+      <Navbar ready={ready} />
 
-      <SmoothScroll>
-        {/* Grain texture overlay */}
-        <div className="grain" />
+      <main>
+        <Hero ready={ready} />
+        <About />
+        <Skills />
+        <Projects />
+        <Contact />
+      </main>
 
-        {/* Custom trailing cursor */}
-        <CustomCursor />
-
-        {/* Main content */}
-        <main>
-          <Hero />
-          <About />
-          <Skills />
-          <Projects />
-          <Contact />
-        </main>
-
-        <Footer />
-
-        <ScrollToTop />
-      </SmoothScroll>
-    </>
+      <Footer />
+      <ScrollToTop />
+    </SmoothScroll>
   );
 }

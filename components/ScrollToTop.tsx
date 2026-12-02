@@ -1,97 +1,46 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+import { useState } from "react";
+import { scrollToTarget } from "@/lib/scroll";
 
 export default function ScrollToTop() {
+  const { scrollY, scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30 });
   const [visible, setVisible] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScroll = window.scrollY;
-      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-      
-      // Visibility threshold: show after 300px of scrolling
-      setVisible(currentScroll > 300);
-
-      // Calculate scroll progress percentage (0 to 100)
-      if (scrollHeight > 0) {
-        const progress = (currentScroll / scrollHeight) * 100;
-        setScrollProgress(Math.min(100, Math.max(0, progress)));
-      }
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const handleClick = () => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
-  };
-
-  // SVG Circular Progress calculation
-  const radius = 22;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference - (scrollProgress / 100) * circumference;
+  useMotionValueEvent(scrollY, "change", (y) => setVisible(y > 600));
 
   return (
-    <div
-      className={`fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-[9999] transition-all duration-400 ease-out ${
-        visible
-          ? "opacity-100 translate-y-0 pointer-events-auto"
-          : "opacity-0 translate-y-4 pointer-events-none"
-      }`}
-    >
-      <button
-        type="button"
-        onClick={handleClick}
-        aria-label="Scroll to top"
-        className="group relative flex items-center gap-2 h-12 sm:h-13 px-3.5 sm:px-4 py-2 rounded-full border border-[#0BE7FF]/40 bg-black/90 backdrop-blur-md text-[#0BE7FF] shadow-2xl hover:border-[#0BE7FF] hover:bg-[#0BE7FF] hover:text-black hover:shadow-[0_0_25px_rgba(11,231,255,0.5)] transition-all duration-300 active:scale-95 touch-manipulation"
-      >
-        {/* SVG Circular Progress Ring */}
-        <div className="relative flex items-center justify-center w-8 h-8">
-          <svg className="w-8 h-8 -rotate-90 transform" viewBox="0 0 50 50">
-            {/* Background track */}
-            <circle
+    <AnimatePresence>
+      {visible && (
+        <motion.button
+          type="button"
+          aria-label="Scroll to top"
+          onClick={() => scrollToTarget("#home")}
+          initial={{ opacity: 0, scale: 0.6, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.6, y: 20 }}
+          transition={{ type: "spring", stiffness: 300, damping: 22 }}
+          whileTap={{ scale: 0.9 }}
+          className="glass group fixed bottom-5 right-5 z-[60] grid h-12 w-12 place-items-center rounded-full sm:bottom-8 sm:right-8 sm:h-14 sm:w-14"
+        >
+          <svg className="absolute inset-0 h-full w-full -rotate-90" viewBox="0 0 50 50" aria-hidden>
+            <circle cx="25" cy="25" r="23" fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="2" />
+            <motion.circle
               cx="25"
               cy="25"
-              r={radius}
-              stroke="currentColor"
-              strokeWidth="3"
-              className="opacity-20"
-              fill="transparent"
-            />
-            {/* Animated progress stroke */}
-            <circle
-              cx="25"
-              cy="25"
-              r={radius}
-              stroke="currentColor"
-              strokeWidth="3"
-              fill="transparent"
-              strokeDasharray={circumference}
-              strokeDashoffset={strokeDashoffset}
+              r="23"
+              fill="none"
+              stroke="#0BE7FF"
+              strokeWidth="2"
               strokeLinecap="round"
-              className="transition-all duration-150"
+              style={{ pathLength: progress }}
             />
           </svg>
-
-          {/* Center Arrow Icon */}
-          <span className="absolute font-bold text-sm leading-none transition-transform duration-300 group-hover:-translate-y-0.5">
-            ↑
-          </span>
-        </div>
-
-        {/* Text Label (Always legible, expands on hover / mobile) */}
-        <span
-          className="font-mono text-xs font-semibold tracking-widest uppercase transition-colors"
-          style={{ fontFamily: "var(--font-mono, monospace)" }}
-        >
-          TOP
-        </span>
-      </button>
-    </div>
+          <span className="text-sm text-ink transition-transform duration-500 ease-out-expo group-hover:-translate-y-1">↑</span>
+        </motion.button>
+      )}
+    </AnimatePresence>
   );
 }

@@ -1,144 +1,130 @@
 "use client";
 
-import { motion } from "framer-motion";
-import ScrollReveal from "./ScrollReveal";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import { useRef, useState } from "react";
 import MagneticElement from "./MagneticElement";
+import ScrollReveal from "./ScrollReveal";
+import { SplitReveal } from "./SplitText";
+import { EASE_OUT } from "@/lib/scroll";
+
+const EMAIL = "sachalm58@gmail.com";
 
 const socials = [
-  {
-    label: "GitHub",
-    handle: "Sachal2508",
-    href: "https://github.com/Sachal2508",
-  },
-  {
-    label: "LinkedIn",
-    handle: "Muhammad Sachal",
-    href: "https://www.linkedin.com/in/muhammad-sachal-9a929136a/",
-  },
-  {
-    label: "Instagram",
-    handle: "@muhammad.sachal.773",
-    href: "https://www.instagram.com/muhammad.sachal.773/",
-  },
+  { label: "GitHub", handle: "Sachal2508", href: "https://github.com/Sachal2508" },
+  { label: "LinkedIn", handle: "Muhammad Sachal", href: "https://www.linkedin.com/in/muhammad-sachal-9a929136a/" },
+  { label: "Instagram", handle: "@muhammad.sachal.773", href: "https://www.instagram.com/muhammad.sachal.773/" },
 ];
 
 export default function Contact() {
+  const ref = useRef<HTMLElement>(null);
+  const [copied, setCopied] = useState(false);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
+  const marqueeX = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
   return (
-    <section
-      id="contact"
-      className="py-32 px-8 md:px-16 max-w-[1400px] mx-auto bg-[#080808]"
-    >
-      {/* Section label */}
-      <ScrollReveal>
-        <p
-          className="text-xs sm:text-sm tracking-[0.3em] text-[#0BE7FF] uppercase mb-4 font-mono"
-          style={{ fontFamily: "var(--font-mono, DM Mono, monospace)" }}
-        >
-          04 · CONTACT
-        </p>
-      </ScrollReveal>
+    <section id="contact" ref={ref} className="section-y relative overflow-hidden">
+      {/* Scroll-linked giant ticker */}
+      <motion.div
+        style={{ x: marqueeX }}
+        aria-hidden
+        className="pointer-events-none mb-16 flex whitespace-nowrap font-display text-[clamp(4rem,14vw,12rem)] font-extrabold leading-none tracking-[-0.05em] text-transparent md:mb-24"
+      >
+        {Array.from({ length: 3 }).map((_, i) => (
+          <span key={i} className="pr-[0.4em]" style={{ WebkitTextStroke: "1px rgba(255,255,255,0.12)" }}>
+            Let&apos;s talk <span className="font-serif italic font-normal" style={{ WebkitTextStroke: "1px rgba(11,231,255,0.5)" }}>—</span>{" "}
+          </span>
+        ))}
+      </motion.div>
 
-      {/* Heading */}
-      <ScrollReveal delay={0.05}>
-        <h2
-          className="font-syne font-extrabold text-3xl sm:text-5xl md:text-6xl leading-[1.08] tracking-tight text-white uppercase mb-8"
-          style={{
-            fontFamily: "var(--font-syne, Syne, sans-serif)",
-          }}
-        >
-          Let&apos;s work together.
-        </h2>
-      </ScrollReveal>
-
-      <ScrollReveal delay={0.1}>
-        <p className="text-[#aaa] text-sm md:text-base mb-16 max-w-md leading-relaxed">
-          Open to collaborations, freelance projects, full-stack opportunities, and interesting technical conversations. Reach out anytime.
-        </p>
-      </ScrollReveal>
-
-      {/* Big email link */}
-      <ScrollReveal delay={0.15}>
-        <MagneticElement strength={0.12}>
-          <a
-            href="mailto:sachalm58@gmail.com"
-            className="group inline-flex items-center gap-4 hover-lift"
-          >
-            <span
-              className="font-syne font-bold text-white group-hover:text-[#0BE7FF] transition-colors duration-500"
-              style={{
-                fontFamily: "var(--font-syne, Syne, sans-serif)",
-                fontSize: "clamp(1.4rem, 3.5vw, 2.8rem)",
-                borderBottom: "1px solid #333",
-              }}
-            >
-              sachalm58@gmail.com
-            </span>
-            <motion.span
-              animate={{ x: [0, 6, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-              className="text-[#0BE7FF] text-2xl opacity-80 group-hover:opacity-100 transition-opacity"
-            >
-              ↗
-            </motion.span>
-          </a>
-        </MagneticElement>
-      </ScrollReveal>
-
-      {/* Divider */}
-      <div className="my-20 h-px bg-[#1c1c1c]" />
-
-      {/* Socials */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-10">
-        <div className="flex flex-col gap-6">
-          {socials.map((social, i) => (
-            <motion.div
-              key={social.label}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "0px 0px -30px 0px" }}
-              transition={{
-                duration: 0.5,
-                delay: i * 0.1 + 0.15,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="flex items-center gap-6 group"
-            >
-              <span
-                className="text-[10px] tracking-widest text-[#777] uppercase font-mono w-20"
-                style={{ fontFamily: "var(--font-mono, DM Mono, monospace)" }}
-              >
-                {social.label}
-              </span>
-              <a
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                className="hover-lift font-syne font-semibold text-[#ccc] hover:text-white transition-colors text-base group-hover:text-[#0BE7FF]"
-                style={{ fontFamily: "var(--font-syne, Syne, sans-serif)" }}
-              >
-                {social.handle} ↗
-              </a>
-            </motion.div>
-          ))}
+      <div className="container-x">
+        <div className="mb-10 flex items-center gap-4">
+          <span className="eyebrow text-accent">04</span>
+          <span className="h-px w-12 bg-[var(--c-line-strong)]" />
+          <span className="eyebrow">Contact</span>
         </div>
 
-        {/* Location stamp */}
-        <ScrollReveal delay={0.3}>
-          <div className="text-right">
-            <p
-              className="text-[10px] tracking-[0.3em] text-[#777] uppercase mb-2 font-mono"
-              style={{ fontFamily: "var(--font-mono, DM Mono, monospace)" }}
-            >
-              Based in
-            </p>
-            <p
-              className="font-syne font-bold text-2xl text-white"
-              style={{ fontFamily: "var(--font-syne, Syne, sans-serif)" }}
-            >
-              Lahore, Pakistan
-            </p>
+        <div className="grid gap-14 md:grid-cols-12 md:gap-10">
+          <div className="md:col-span-7">
+            <SplitReveal
+              text="Have an idea? Let's build it *together."
+              className="font-display text-[clamp(2.4rem,7vw,5.75rem)] font-bold leading-[0.98] tracking-[-0.04em]"
+            />
+            <ScrollReveal delay={0.2}>
+              <p className="mt-8 max-w-md text-base leading-relaxed text-ink-2 md:text-lg">
+                Open to collaborations, freelance projects, full-stack opportunities, and interesting technical
+                conversations. Reach out anytime.
+              </p>
+            </ScrollReveal>
+
+            <ScrollReveal delay={0.3}>
+              <div className="mt-10 flex flex-wrap items-center gap-3">
+                <MagneticElement>
+                  <a href={`mailto:${EMAIL}`} className="btn btn-primary !min-h-[56px] !px-7 !text-base">
+                    Send an email <span className="btn-arrow">→</span>
+                  </a>
+                </MagneticElement>
+                <button onClick={copy} className="btn btn-ghost !min-h-[56px]" aria-live="polite">
+                  <span className="relative inline-block h-[1.4em] overflow-hidden">
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      <motion.span
+                        key={copied ? "c" : "e"}
+                        initial={{ y: "100%" }}
+                        animate={{ y: "0%" }}
+                        exit={{ y: "-100%" }}
+                        transition={{ duration: 0.45, ease: EASE_OUT }}
+                        className="block"
+                      >
+                        {copied ? "Copied to clipboard ✓" : EMAIL}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
+                </button>
+              </div>
+            </ScrollReveal>
           </div>
-        </ScrollReveal>
+
+          <div className="flex flex-col justify-end gap-3 md:col-span-5">
+            {socials.map((s, i) => (
+              <motion.a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noreferrer"
+                initial={{ opacity: 0, x: 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.9, delay: 0.1 + i * 0.08, ease: EASE_OUT }}
+                className="group relative flex min-h-[72px] items-center justify-between gap-4 overflow-hidden rounded-2xl border border-[var(--c-line)] bg-surface px-5 py-4 transition-colors duration-500 hover:border-accent/40"
+              >
+                <span className="absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-accent/10 to-transparent transition-transform duration-700 ease-out-expo group-hover:scale-x-100" />
+                <span className="relative flex flex-col">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-3">{s.label}</span>
+                  <span className="font-display text-lg font-semibold tracking-tight">{s.handle}</span>
+                </span>
+                <span className="relative grid h-10 w-10 place-items-center rounded-full border border-[var(--c-line-strong)] transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:border-accent group-hover:bg-accent group-hover:text-[#041014]">
+                  ↑
+                </span>
+              </motion.a>
+            ))}
+
+            <ScrollReveal delay={0.3}>
+              <div className="mt-4 flex items-center justify-between rounded-2xl border border-dashed border-[var(--c-line-strong)] px-5 py-4">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-3">Based in</span>
+                <span className="font-display font-semibold">Lahore, Pakistan</span>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
       </div>
     </section>
   );

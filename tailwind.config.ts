@@ -1,7 +1,6 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
-  darkMode: "class",
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -10,28 +9,25 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        syne: ["var(--font-syne)", "sans-serif"],
-        dm: ["var(--font-dm)", "sans-serif"],
+        display: ["var(--font-display)", "sans-serif"],
+        serif: ["var(--font-serif)", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
       },
       colors: {
-        bg: "#080808",
-        surface: "#0f0f0f",
-        border: "#1c1c1c",
+        bg: "var(--c-bg)",
+        surface: "var(--c-surface)",
+        "surface-2": "var(--c-surface-2)",
+        line: "var(--c-line)",
+        ink: "var(--c-text)",
+        "ink-2": "var(--c-text-2)",
+        "ink-3": "var(--c-text-3)",
         accent: "#0BE7FF",
-        "accent-warm": "#FF3A5C",
-        muted: "#555555",
-        faint: "#1a1a1a",
+        "accent-2": "#8B7CFF",
+        "accent-warm": "#FF4D6D",
       },
-      animation: {
-        "spin-slow": "spin 20s linear infinite",
-        "float": "float 6s ease-in-out infinite",
-      },
-      keyframes: {
-        float: {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-12px)" },
-        },
+      transitionTimingFunction: {
+        "out-expo": "cubic-bezier(0.16, 1, 0.3, 1)",
       },
     },
   },
