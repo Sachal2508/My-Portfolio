@@ -27,7 +27,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   const [n, setN] = useState(0);
   useEffect(() => {
     if (!inView) return;
-    const c = animate(0, value, { duration: 1.6, ease: EASE_OUT, onUpdate: (v) => setN(Math.round(v)) });
+    const c = animate(0, value, { duration: 1.1, ease: EASE_OUT, onUpdate: (v) => setN(Math.round(v)) });
     return () => c.stop();
   }, [inView, value]);
   return (
@@ -46,8 +46,8 @@ function Portrait() {
   // Tilt on hover (desktop)
   const rx = useMotionValue(0);
   const ry = useMotionValue(0);
-  const srx = useSpring(rx, { stiffness: 150, damping: 18 });
-  const sry = useSpring(ry, { stiffness: 150, damping: 18 });
+  const srx = useSpring(rx, { stiffness: 220, damping: 24 });
+  const sry = useSpring(ry, { stiffness: 220, damping: 24 });
 
   const onMove = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse" || !ref.current) return;
@@ -67,11 +67,11 @@ function Portrait() {
         onPointerMove={onMove}
         onPointerLeave={reset}
         style={{ rotateX: srx, rotateY: sry }}
-        initial={{ clipPath: "inset(18% 18% 18% 18% round 28px)", opacity: 0 }}
-        whileInView={{ clipPath: "inset(0% 0% 0% 0% round 28px)", opacity: 1 }}
+        initial={{ opacity: 0, y: 40, scale: 0.96 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 1.4, ease: EASE_OUT }}
-        className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-[var(--c-line)] bg-surface"
+        transition={{ duration: 0.8, ease: EASE_OUT }}
+        className="relative aspect-[4/5] overflow-hidden rounded-[28px] will-change-transform border border-[var(--c-line)] bg-surface"
       >
         <motion.div style={{ y: imgY }} className="absolute -inset-[10%]">
           <Image
@@ -97,7 +97,7 @@ function Portrait() {
         initial={{ opacity: 0, scale: 0.6, rotate: -20 }}
         whileInView={{ opacity: 1, scale: 1, rotate: -8 }}
         viewport={{ once: true }}
-        transition={{ type: "spring", stiffness: 180, damping: 14, delay: 0.6 }}
+        transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.3 }}
         className="absolute -right-2 -top-5 grid h-24 w-24 place-items-center rounded-full bg-accent text-center font-display text-[11px] font-bold uppercase leading-tight tracking-wide text-[#041014] shadow-[0_20px_60px_-10px_rgba(11,231,255,0.5)] sm:-right-6 sm:h-28 sm:w-28"
       >
         <span>
@@ -195,7 +195,7 @@ export default function About() {
                       initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true, margin: "-60px" }}
-                      transition={{ duration: 0.9, delay: i * 0.1, ease: EASE_OUT }}
+                      transition={{ duration: 0.6, delay: i * 0.06, ease: EASE_OUT }}
                       className="group relative"
                     >
                       <span className="absolute -left-8 top-1.5 h-[7px] w-[7px] rounded-full bg-accent shadow-[0_0_0_4px_var(--c-bg),0_0_14px_rgba(11,231,255,0.7)]" />
@@ -222,7 +222,7 @@ export default function About() {
                       initial={{ opacity: 0, scale: 0.8 }}
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true }}
-                      transition={{ type: "spring", stiffness: 260, damping: 18, delay: i * 0.06 }}
+                      transition={{ type: "spring", stiffness: 320, damping: 22, delay: i * 0.04 }}
                       className="chip !text-xs !px-3.5 !py-1.5 hover:border-accent/50 hover:text-ink transition-colors"
                     >
                       {t}

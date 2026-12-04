@@ -132,7 +132,7 @@ function LazyVideo({ src, eager, className }: { src: string; eager: boolean; cla
         if (e.isIntersecting) v.play().catch(() => {});
         else v.pause();
       },
-      { rootMargin: "200px 0px" }
+      { rootMargin: "100px 0px", threshold: 0.01 }
     );
     io.observe(v);
     return () => io.disconnect();
@@ -147,13 +147,8 @@ function ProjectMedia({ project, index }: { project: Project; index: number }) {
   // 3D tilt
   const mx = useMotionValue(0.5);
   const my = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(my, [0, 1], [7, -7]), { stiffness: 160, damping: 20 });
-  const rotateY = useSpring(useTransform(mx, [0, 1], [-7, 7]), { stiffness: 160, damping: 20 });
-  const glare = useTransform(
-    [mx, my],
-    ([x, y]: number[]) =>
-      `radial-gradient(600px circle at ${x * 100}% ${y * 100}%, rgba(255,255,255,0.08), transparent 45%)`
-  );
+  const rotateX = useSpring(useTransform(my, [0, 1], [4, -4]), { stiffness: 220, damping: 26 });
+  const rotateY = useSpring(useTransform(mx, [0, 1], [-4, 4]), { stiffness: 220, damping: 26 });
 
   const onMove = (e: React.PointerEvent) => {
     if (e.pointerType !== "mouse" || !ref.current) return;
@@ -178,12 +173,12 @@ function ProjectMedia({ project, index }: { project: Project; index: number }) {
         data-cursor="View"
         onPointerMove={onMove}
         onPointerLeave={reset}
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        initial={{ clipPath: "inset(12% 8% 12% 8% round 28px)", opacity: 0.3 }}
-        whileInView={{ clipPath: "inset(0% 0% 0% 0% round 28px)", opacity: 1 }}
+        style={{ rotateX, rotateY }}
+        initial={{ opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 1.3, ease: EASE_OUT }}
-        className="group/card relative flex aspect-[4/3.4] w-full items-center justify-center overflow-hidden rounded-[28px] border border-[var(--c-line)] p-3 sm:aspect-[5/4] sm:p-8"
+        transition={{ duration: 0.7, ease: EASE_OUT }}
+        className="group/card relative flex aspect-[4/3.4] w-full items-center justify-center overflow-hidden rounded-[28px] border border-[var(--c-line)] p-3 will-change-transform sm:aspect-[5/4] sm:p-8"
       >
         {/* tinted backdrop */}
         <div
@@ -192,12 +187,11 @@ function ProjectMedia({ project, index }: { project: Project; index: number }) {
             background: `radial-gradient(120% 90% at 80% 0%, rgba(${project.tint},0.35), transparent 55%), radial-gradient(90% 70% at 0% 100%, rgba(${project.tint},0.18), transparent 60%), #0b0d11`,
           }}
         />
-        <motion.div className="pointer-events-none absolute inset-0 z-30" style={{ background: glare }} />
 
         {/* window */}
-        <div className="relative z-10 flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-black/70 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] transition-transform duration-700 ease-out-expo group-hover/card:scale-[1.025]">
+        <div className="relative z-10 flex h-full w-full items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-black/70 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-out-expo group-hover/card:scale-[1.025]">
           {!project.isMobileApp && (
-            <div className="absolute inset-x-0 top-0 z-20 flex items-center gap-1.5 border-b border-white/10 bg-black/60 px-3 py-2 backdrop-blur-md">
+            <div className="absolute inset-x-0 top-0 z-20 flex items-center gap-1.5 border-b border-white/10 bg-[#0c0d10] px-3 py-2">
               <span className="h-2 w-2 rounded-full bg-[#ff5f57] sm:h-2.5 sm:w-2.5" />
               <span className="h-2 w-2 rounded-full bg-[#febc2e] sm:h-2.5 sm:w-2.5" />
               <span className="h-2 w-2 rounded-full bg-[#28c840] sm:h-2.5 sm:w-2.5" />
@@ -214,7 +208,7 @@ function ProjectMedia({ project, index }: { project: Project; index: number }) {
                 <LazyVideo
                   src={project.video}
                   eager={index === 0}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover/card:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out-expo group-hover/card:scale-[1.03]"
                 />
               </div>
             ) : (
@@ -280,7 +274,7 @@ export default function Projects() {
                     initial={{ y: "100%" }}
                     animate={{ y: "0%" }}
                     exit={{ y: "-100%" }}
-                    transition={{ duration: 0.7, ease: EASE_OUT }}
+                    transition={{ duration: 0.5, ease: EASE_OUT }}
                     className="absolute inset-0 text-gradient"
                   >
                     {active + 1}
@@ -331,7 +325,7 @@ export default function Projects() {
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "-40px" }}
-                      transition={{ duration: 0.8, ease: EASE_OUT }}
+                      transition={{ duration: 0.5, ease: EASE_OUT }}
                       className="flex items-center justify-between gap-3"
                     >
                       <div className="flex items-center gap-3">
@@ -345,7 +339,7 @@ export default function Projects() {
                       initial={{ opacity: 0, y: 30 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "-40px" }}
-                      transition={{ duration: 0.9, delay: 0.05, ease: EASE_OUT }}
+                      transition={{ duration: 0.6, delay: 0.03, ease: EASE_OUT }}
                       className="font-display text-[clamp(1.9rem,5vw,3.25rem)] font-bold leading-[1] tracking-[-0.035em]"
                     >
                       <a href={href} target="_blank" rel="noopener noreferrer" className="link-underline hover:text-accent transition-colors duration-500">
@@ -357,7 +351,7 @@ export default function Projects() {
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: "-40px" }}
-                      transition={{ duration: 0.9, delay: 0.1, ease: EASE_OUT }}
+                      transition={{ duration: 0.6, delay: 0.06, ease: EASE_OUT }}
                       className="max-w-[60ch] text-sm leading-relaxed text-ink-2 md:text-base"
                     >
                       {p.description}
@@ -371,7 +365,7 @@ export default function Projects() {
                             initial={{ opacity: 0, y: 10 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: 0.15 + ti * 0.05, ease: EASE_OUT }}
+                            transition={{ duration: 0.4, delay: 0.08 + ti * 0.03, ease: EASE_OUT }}
                             className="chip"
                           >
                             {t}

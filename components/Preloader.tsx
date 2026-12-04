@@ -12,19 +12,24 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
   const [show, setShow] = useState(true);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem("ms-preloaded") === "1";
+      sessionStorage.setItem("ms-preloaded", "1");
+    } catch {}
+    if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShow(false);
       onDone();
       return;
     }
 
     const controls = animate(0, 100, {
-      duration: 1.8,
-      ease: [0.65, 0, 0.35, 1],
+      duration: 1,
+      ease: [0.33, 1, 0.68, 1],
       onUpdate: (v) => setCount(Math.round(v)),
       onComplete: () => setShow(false),
     });
-    const words = window.setInterval(() => setWordIdx((i) => Math.min(i + 1, WORDS.length - 1)), 280);
+    const words = window.setInterval(() => setWordIdx((i) => Math.min(i + 1, WORDS.length - 1)), 170);
 
     return () => {
       controls.stop();
@@ -39,9 +44,9 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
         <motion.div
           key="preloader"
           className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#060709] px-[var(--gutter)] py-8 text-ink"
-          exit={{ clipPath: "inset(0 0 100% 0)" }}
-          initial={{ clipPath: "inset(0 0 0% 0)" }}
-          transition={{ duration: 0.9, ease: EASE_IN_OUT }}
+          exit={{ y: "-100%" }}
+          initial={{ y: 0 }}
+          transition={{ duration: 0.6, ease: EASE_IN_OUT }}
         >
           <div className="flex items-center justify-between">
             <span className="eyebrow">Muhammad Sachal</span>
@@ -52,10 +57,10 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
             <AnimatePresence mode="wait">
               <motion.span
                 key={wordIdx}
-                initial={{ y: 30, opacity: 0, filter: "blur(6px)" }}
-                animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-                exit={{ y: -30, opacity: 0, filter: "blur(6px)" }}
-                transition={{ duration: 0.25, ease: EASE_OUT }}
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -20, opacity: 0 }}
+                transition={{ duration: 0.15, ease: EASE_OUT }}
                 className="font-serif italic text-5xl md:text-7xl"
               >
                 {WORDS[wordIdx]}

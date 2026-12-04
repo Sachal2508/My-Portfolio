@@ -21,7 +21,7 @@ export default function SmoothScroll({
     if (reduceMotion || coarse) return;
 
     const lenis = new Lenis({
-      lerp: 0.09,
+      lerp: 0.14,
       smoothWheel: true,
       wheelMultiplier: 1,
     });

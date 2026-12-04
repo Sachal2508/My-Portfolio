@@ -117,10 +117,8 @@ html.lenis body {
   }
 
   .glass {
-    background: rgba(14, 16, 20, 0.6);
+    background: rgba(14, 16, 20, 0.88);
     border: 1px solid var(--c-line);
-    backdrop-filter: blur(16px) saturate(140%);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
   }
 
   .hairline {
@@ -141,8 +139,8 @@ html.lenis body {
     font-size: 0.92rem;
     overflow: hidden;
     isolation: isolate;
-    transition: color 0.5s var(--ease-out), border-color 0.5s var(--ease-out),
-      transform 0.3s var(--ease-out);
+    transition: color 0.35s var(--ease-out), border-color 0.35s var(--ease-out),
+      transform 0.2s var(--ease-out);
     -webkit-tap-highlight-color: transparent;
   }
   .btn::before {
@@ -152,7 +150,7 @@ html.lenis body {
     z-index: -1;
     border-radius: inherit;
     transform: translateY(101%);
-    transition: transform 0.55s var(--ease-out);
+    transition: transform 0.4s var(--ease-out);
   }
   .btn:hover::before {
     transform: translateY(0);
@@ -203,7 +201,7 @@ html.lenis body {
     background: currentColor;
     transform: scaleX(0);
     transform-origin: right;
-    transition: transform 0.6s var(--ease-out);
+    transition: transform 0.4s var(--ease-out);
   }
   .link-underline:hover::after {
     transform: scaleX(1);
@@ -226,33 +224,21 @@ html.lenis body {
 }
 
 /* =============================================
-   NOISE OVERLAY
-   ============================================= */
-.noise {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* =============================================
    HERO AURORA
    ============================================= */
 .aurora {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(80px);
-  opacity: 0.55;
+  opacity: 0.6;
   will-change: transform;
+  transform: translateZ(0);
 }
 .aurora-1 {
   width: 46vw;
   height: 46vw;
   min-width: 320px;
   min-height: 320px;
-  background: radial-gradient(circle, rgba(11, 231, 255, 0.55), transparent 65%);
+  background: radial-gradient(closest-side, rgba(11, 231, 255, 0.32), rgba(11, 231, 255, 0.08) 55%, transparent);
   top: -12%;
   right: -8%;
   animation: drift-1 18s ease-in-out infinite alternate;
@@ -262,7 +248,7 @@ html.lenis body {
   height: 40vw;
   min-width: 280px;
   min-height: 280px;
-  background: radial-gradient(circle, rgba(139, 124, 255, 0.5), transparent 65%);
+  background: radial-gradient(closest-side, rgba(139, 124, 255, 0.3), rgba(139, 124, 255, 0.07) 55%, transparent);
   bottom: -18%;
   left: -10%;
   animation: drift-2 22s ease-in-out infinite alternate;
@@ -272,7 +258,7 @@ html.lenis body {
   height: 26vw;
   min-width: 200px;
   min-height: 200px;
-  background: radial-gradient(circle, rgba(255, 77, 109, 0.28), transparent 65%);
+  background: radial-gradient(closest-side, rgba(255, 77, 109, 0.16), transparent);
   top: 40%;
   left: 45%;
   animation: drift-3 26s ease-in-out infinite alternate;
@@ -339,7 +325,7 @@ html.lenis body {
 }
 .flap > span {
   display: block;
-  transition: transform 0.55s cubic-bezier(0.51, 0.92, 0.24, 1.15);
+  transition: transform 0.4s cubic-bezier(0.51, 0.92, 0.24, 1.15);
 }
 .flap > span + span {
   position: absolute;
@@ -359,8 +345,8 @@ html.lenis body {
    ============================================= */
 @media (max-width: 767px) {
   .aurora {
-    filter: blur(60px);
-    opacity: 0.45;
+    opacity: 0.5;
+    animation: none !important;
   }
   .grid-bg {
     background-size: 40px 40px;
@@ -374,5 +360,14 @@ html.lenis body {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* Glass blur only on desktop, where GPUs can afford it */
+@media (min-width: 768px) and (hover: hover) {
+  .glass {
+    background: rgba(14, 16, 20, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
 }

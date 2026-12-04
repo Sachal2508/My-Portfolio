@@ -26,7 +26,7 @@ export default function SectionHeading({
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.2, ease: EASE_OUT }}
+          transition={{ duration: 0.8, ease: EASE_OUT }}
           className="h-px w-12 origin-left bg-[var(--c-line-strong)]"
         />
         <span className="eyebrow">{label}</span>
@@ -38,7 +38,7 @@ export default function SectionHeading({
       />
 
       {description && (
-        <ScrollReveal delay={0.2}>
+        <ScrollReveal delay={0.1}>
           <p className="max-w-[46ch] text-ink-2 text-base md:text-lg leading-relaxed">{description}</p>
         </ScrollReveal>
       )}

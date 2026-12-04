@@ -92,7 +92,7 @@ export default function Footer() {
               initial={{ y: "100%" }}
               whileInView={{ y: "0%" }}
               viewport={{ once: true }}
-              transition={{ duration: 1.1, delay: i * 0.06, ease: EASE_OUT }}
+              transition={{ duration: 0.8, delay: i * 0.04, ease: EASE_OUT }}
               className="inline-block bg-gradient-to-b from-ink to-ink/10 bg-clip-text font-display text-[clamp(4rem,21vw,19rem)] font-extrabold leading-[0.8] tracking-[-0.06em] text-transparent"
             >
               {c}

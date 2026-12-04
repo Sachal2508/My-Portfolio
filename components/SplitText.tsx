@@ -13,7 +13,7 @@ export function SplitReveal({
   as: Tag = "h2",
   className = "",
   delay = 0,
-  stagger = 0.06,
+  stagger = 0.035,
   animate,
 }: {
   text: string;
@@ -42,11 +42,10 @@ export function SplitReveal({
             <motion.span
               className={`inline-block ${accent ? "font-serif italic font-normal text-gradient pr-[0.06em]" : ""}`}
               variants={{
-                hidden: { y: "110%", rotate: 4 },
+                hidden: { y: "110%" },
                 show: {
                   y: "0%",
-                  rotate: 0,
-                  transition: { duration: 1, ease: EASE_OUT, delay: delay + i * stagger },
+                  transition: { duration: 0.7, ease: EASE_OUT, delay: delay + i * stagger },
                 },
               }}
             >

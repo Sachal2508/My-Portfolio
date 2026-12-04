@@ -114,17 +114,17 @@ function SkillCard({
       style={{ top: `calc(5.5rem + ${index * 14}px)`, zIndex: index + 1 }}
     >
       <motion.div
-        style={{ scale, transformOrigin: "top center" }}
-        initial={{ opacity: 0, y: 60 }}
+        style={{ scale, transformOrigin: "top center", willChange: "transform" }}
+        initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-[28px] border border-[var(--c-line)] bg-[#0b0d11] p-5 shadow-[0_-30px_60px_-20px_rgba(0,0,0,0.9)] sm:p-8 md:p-12"
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="relative overflow-hidden rounded-[28px] border border-[var(--c-line)] bg-[#0b0d11] p-5 shadow-[0_-20px_40px_-20px_rgba(0,0,0,0.9)] sm:p-8 md:p-12"
       >
         {/* glow */}
         <div
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full blur-3xl"
-          style={{ background: domain.glow }}
+          className="pointer-events-none absolute inset-0"
+          style={{ background: `radial-gradient(420px circle at 100% 0%, ${domain.glow}, transparent 70%)` }}
         />
         <motion.div style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-20 bg-black" />
 

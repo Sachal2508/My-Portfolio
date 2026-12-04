@@ -14,7 +14,7 @@ export function scrollToTarget(target: string | HTMLElement, offset = 0) {
 
   const lenis = window.__lenis;
   if (lenis) {
-    lenis.scrollTo(el, { offset, duration: 1.4, easing: (t: number) => 1 - Math.pow(1 - t, 4) });
+    lenis.scrollTo(el, { offset, duration: 1, easing: (t: number) => 1 - Math.pow(1 - t, 4) });
   } else {
     const top = el.getBoundingClientRect().top + window.scrollY + offset;
     window.scrollTo({ top, behavior: "smooth" });

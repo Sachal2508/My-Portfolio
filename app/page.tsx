@@ -19,7 +19,6 @@ export default function Home() {
   return (
     <SmoothScroll paused={!ready}>
       <Preloader onDone={() => setReady(true)} />
-      <div className="noise" aria-hidden />
       <CustomCursor />
       <Navbar ready={ready} />
 

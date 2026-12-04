@@ -37,7 +37,7 @@ export default function Contact() {
       <motion.div
         style={{ x: marqueeX }}
         aria-hidden
-        className="pointer-events-none mb-16 flex whitespace-nowrap font-display text-[clamp(4rem,14vw,12rem)] font-extrabold leading-none tracking-[-0.05em] text-transparent md:mb-24"
+        className="pointer-events-none mb-16 flex whitespace-nowrap will-change-transform font-display text-[clamp(4rem,14vw,12rem)] font-extrabold leading-none tracking-[-0.05em] text-transparent md:mb-24"
       >
         {Array.from({ length: 3 }).map((_, i) => (
           <span key={i} className="pr-[0.4em]" style={{ WebkitTextStroke: "1px rgba(255,255,255,0.12)" }}>
@@ -103,10 +103,10 @@ export default function Contact() {
                 initial={{ opacity: 0, x: 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.9, delay: 0.1 + i * 0.08, ease: EASE_OUT }}
+                transition={{ duration: 0.6, delay: 0.05 + i * 0.05, ease: EASE_OUT }}
                 className="group relative flex min-h-[72px] items-center justify-between gap-4 overflow-hidden rounded-2xl border border-[var(--c-line)] bg-surface px-5 py-4 transition-colors duration-500 hover:border-accent/40"
               >
-                <span className="absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-accent/10 to-transparent transition-transform duration-700 ease-out-expo group-hover:scale-x-100" />
+                <span className="absolute inset-0 origin-left scale-x-0 bg-gradient-to-r from-accent/10 to-transparent transition-transform duration-500 ease-out-expo group-hover:scale-x-100" />
                 <span className="relative flex flex-col">
                   <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-3">{s.label}</span>
                   <span className="font-display text-lg font-semibold tracking-tight">{s.handle}</span>

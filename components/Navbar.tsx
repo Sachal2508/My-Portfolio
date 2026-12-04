@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { useEffect, useState } from "react";
-import { EASE_IN_OUT, EASE_OUT, scrollToTarget } from "@/lib/scroll";
+import { EASE_OUT, scrollToTarget } from "@/lib/scroll";
 
 const LINKS = [
   { id: "home", label: "Home" },
@@ -29,8 +29,10 @@ export default function Navbar({ ready = true }: { ready?: boolean }) {
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
-    setScrolled(y > 40);
-    setHidden(y > prev && y > 400 && !open);
+    const s = y > 40;
+    const h = y > prev && y > 400 && !open;
+    setScrolled((v) => (v === s ? v : s));
+    setHidden((v) => (v === h ? v : h));
   });
 
   // Track which section is in view
@@ -65,7 +67,7 @@ export default function Navbar({ ready = true }: { ready?: boolean }) {
   const go = (id: string) => {
     if (open) {
       setOpen(false);
-      window.setTimeout(() => scrollToTarget(`#${id}`), 550);
+      window.setTimeout(() => scrollToTarget(`#${id}`), 300);
     } else {
       scrollToTarget(`#${id}`);
     }
@@ -82,7 +84,7 @@ export default function Navbar({ ready = true }: { ready?: boolean }) {
       <motion.header
         initial={{ y: -100, opacity: 0 }}
         animate={ready ? { y: hidden ? -100 : 0, opacity: 1 } : { y: -100, opacity: 0 }}
-        transition={{ duration: 0.7, ease: EASE_OUT }}
+        transition={{ duration: 0.4, ease: EASE_OUT }}
         className="fixed inset-x-0 top-0 z-[70] pt-4 md:pt-5"
       >
         <nav
@@ -93,7 +95,7 @@ export default function Navbar({ ready = true }: { ready?: boolean }) {
           <button
             onClick={() => go("home")}
             aria-label="Go to top"
-            className={`group flex h-12 items-center gap-2.5 rounded-full pl-1.5 pr-4 transition-all duration-500 ${
+            className={`group flex h-12 items-center gap-2.5 rounded-full pl-1.5 pr-4 transition-[background-color,border-color] duration-300 ${
               scrolled || open ? "glass" : "border border-transparent"
             }`}
           >
@@ -161,15 +163,13 @@ export default function Navbar({ ready = true }: { ready?: boolean }) {
         {open && (
           <motion.div
             key="menu"
-            initial={{ clipPath: "circle(0% at calc(100% - 44px) 44px)" }}
-            animate={{ clipPath: "circle(150% at calc(100% - 44px) 44px)" }}
-            exit={{ clipPath: "circle(0% at calc(100% - 44px) 44px)" }}
-            transition={{ duration: 0.8, ease: EASE_IN_OUT }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.25, delay: 0.1 } }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
             className="fixed inset-0 z-[65] flex flex-col justify-between bg-[#0a0c10] px-[var(--gutter)] pb-10 pt-28 md:hidden"
           >
-            <div className="pointer-events-none absolute inset-0 overflow-hidden">
-              <div className="aurora aurora-1 !opacity-30" />
-            </div>
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_50%_at_100%_0%,rgba(11,231,255,0.12),transparent_70%)]" />
 
             <ul className="relative flex flex-col gap-1">
               {LINKS.map((l, i) => (
@@ -177,8 +177,8 @@ export default function Navbar({ ready = true }: { ready?: boolean }) {
                   <motion.button
                     initial={{ y: "110%" }}
                     animate={{ y: 0 }}
-                    exit={{ y: "110%", transition: { duration: 0.3, delay: 0 } }}
-                    transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.25 + i * 0.06 }}
+                    exit={{ y: "110%", transition: { duration: 0.2, delay: 0 } }}
+                    transition={{ duration: 0.5, ease: EASE_OUT, delay: 0.08 + i * 0.04 }}
                     onClick={() => go(l.id)}
                     className="flex w-full items-baseline gap-4 py-1 text-left"
                   >
@@ -199,7 +199,7 @@ export default function Navbar({ ready = true }: { ready?: boolean }) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              transition={{ delay: 0.6, duration: 0.6, ease: EASE_OUT }}
+              transition={{ delay: 0.25, duration: 0.4, ease: EASE_OUT }}
               className="relative flex flex-col gap-5 border-t border-[var(--c-line)] pt-6"
             >
               <a href="mailto:sachalm58@gmail.com" className="font-display text-lg font-semibold">
