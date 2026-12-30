@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Muhammad Sachal — Full Stack Developer",
     description: "Passionate about building modern, scalable applications.",
-    url: "https://sachal.dev",
+    url: "https://sachal.work",
     siteName: "Muhammad Sachal",
     locale: "en_US",
     type: "website",
