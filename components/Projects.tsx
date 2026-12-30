@@ -76,10 +76,10 @@ const projects: Project[] = [
     category: "Mobile App",
     title: "FlexPro",
     description:
-      "Personalized fitness tracking and workout management application built for high-performance exercise routines and goal tracking.",
+      "Android companion app for FAST-NUCES students, with marks, attendance, timetable, exam schedules, a GPA planner and home screen widgets.",
     video: "/videos/FlexPro.mp4",
     logo: "/images/FP%20logo.jpg",
-    tags: ["React Native", "Firebase", "Expo"],
+    tags: ["Flutter", "Dart", "Riverpod"],
     year: "2025",
     live: "https://flexpro.sachal.work/",
     github: "https://github.com/Sachal2508/FlexPro-App",
